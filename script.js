@@ -5,10 +5,50 @@
 // Isi dengan path file atau URL, contoh: "photos/kita-1.jpg". Minimal 1 foto, tidak ada batas maksimal.
 // Jika array ini kosong, website memakai gambar gradien bawaan agar tampilan tetap utuh.
 const PHOTOS = [
-  // "C:\Users\Binta\OneDrive\Desktop\bhaap\03081905b8b50e000eab3091c7e55e53_0.jpg",
-  // ""C:\Users\Binta\OneDrive\Pictures\3c73761f8662e1b0c166aabcb09aa3bc_0.webp"",
-  // "photos/foto-3.jpg",
+  "assets/foto/8acee83a06d404fbcdcfa8b6f78502f6_0.webp",
+  "assets/foto/38169e28dea93761176c5a31e8064916_0.webp",
+  "assets/foto/foto-1.jpg",
+  "assets/foto/03081905b8b50e000eab3091c7e55e53_0.jpg",
+  "assets/foto/3c73761f8662e1b0c166aabcb09aa3bc_0.webp",
+  "assets/foto/8acee83a06d404fbcdcfa8b6f78502f6_0.webp",
+  "assets/foto/38169e28dea93761176c5a31e8064916_0.webp",
+  "assets/foto/foto-1.jpg",
+  "assets/foto/03081905b8b50e000eab3091c7e55e53_0.jpg",
+  "assets/foto/3c73761f8662e1b0c166aabcb09aa3bc_0.webp",
+
 ];
+// MEMBUAT FOTO MARQUEE
+(function createMarquee() {
+  if (!PHOTOS.length) return;
+
+  const tracks = [
+    document.querySelector("#track1"),
+    document.querySelector("#track2")
+  ];
+
+  tracks.forEach(track => {
+    if (!track) return;
+
+    track.style.setProperty("--n", PHOTOS.length);
+
+    // Dua salinan agar animasi bisa berputar mulus
+    for (let copy = 0; copy < 2; copy++) {
+      PHOTOS.forEach(src => {
+        const frame = document.createElement("div");
+        frame.className = "ph";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+        img.loading = "eager";
+        img.draggable = false;
+
+        frame.appendChild(img);
+        track.appendChild(frame);
+      });
+    }
+  });
+})();
 
 const CONFIG = {
   enableEditor: false,      // tombol ✎ untuk mengedit pesan di halaman. Ubah ke false sebelum dikirim ke dia.
