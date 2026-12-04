@@ -13,18 +13,18 @@ const PHOTOS = [
 const CONFIG = {
   enableEditor: false,      // tombol ✎ untuk mengedit pesan di halaman. Ubah ke false sebelum dikirim ke dia.
   autoMusic: true,         // musik mulai saat tombol pembuka diklik
-  musicSrc: "",            // isi mis. "lagu.mp3" untuk lagu sendiri. Kosong = musik ambient bawaan
+  musicSrc: "lagu.mp3",            // isi mis. "lagu.mp3" untuk lagu sendiri. Kosong = musik ambient bawaan
   typingSpeed: 38,         // milidetik per huruf (makin kecil makin cepat)
 
-  recipient: "Nama Dia",   // nama penerima
-  sender: "Namaku",        // namamu (tampil sebagai tanda tangan)
+  recipient: "Astra",   // nama penerima
+  sender: "Fajar",        // namamu (tampil sebagai tanda tangan)
 
   opening: {
     eyebrow: "For u, someone that i love",
     title: "Hey, there's something I've been wanting to tell you.",
   },
 
-  greeting: "Halo, {name}.",   // {name} otomatis diganti nama penerima
+  greeting: "Hi, {name}.",   // {name} otomatis diganti nama penerima
 
   // Setiap item = satu paragraf yang diketik bertahap
   message: [ 
