@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07040f">
+  <title>Untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Simbol hati yang dipakai ulang (confession & celebration) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 32 29">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f0a8bd"/><stop offset="1" stop-color="#8e1f4d"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#hg)" d="M23.6 0c-3.4 0-5.6 2-7.6 4.2C14 2 11.8 0 8.4 0 3.7 0 0 3.8 0 8.6c0 7.3 9.300 12.600 16 20.400 6.700-7.800 16-13.100 16-20.400C32 3.800 28.300 0 23.600 0z"/>
+    </symbol>
+  </svg>
+
+  <!-- Latar belakang -->
+  <div class="aurora"></div>
+  <canvas id="sky"></canvas>
+
+  <!-- Kontrol -->
+  <button id="musicBtn" class="icon-btn" aria-label="Putar atau jeda musik">♪</button>
+  <button id="editBtn" class="icon-btn" aria-label="Edit pesan" hidden>✎</button>
+
+  <main>
+    <!-- 1. OPENING -->
+    <section class="scene active" id="s-open">
+      <p class="eyebrow rise" style="--i:0" id="openEyebrow"></p>
+      <h1 class="rise" style="--i:1" id="openTitle"></h1>
+      <p class="sub rise" style="--i:2" id="openSub"></p>
+      <div class="rise" style="--i:4"><button class="btn glow" id="openBtn">Open This For Me</button></div>
+    </section>
+
+    <!-- 2. PERSONAL MESSAGE -->
+    <section class="scene" id="s-message">
+      <div class="letter rise" style="--i:0" id="letter" title="Klik untuk mempercepat">
+        <p class="eyebrow" id="greeting"></p>
+        <div id="typed"></div>
+      </div>
+      <div class="rise" style="--i:1"><button class="btn ghost is-hidden" id="toConfession">Lanjutkan</button></div>
+    </section>
+
+    <!-- 3. THE CONFESSION -->
+    <section class="scene" id="s-confession">
+      <div class="heart-wrap rise" style="--i:0">
+        <span class="ring"></span><span class="ring r2"></span>
+        <svg class="heart" viewBox="0 0 32 29"><use href="#heart"/></svg>
+      </div>
+      <div id="confLines"></div>
+      <p class="big" id="confBig"></p>
+      <p class="sign" id="confSign"></p>
+      <button class="btn ghost is-hidden" id="toQuestion">Satu pertanyaan lagi</button>
+    </section>
+
+    <!-- 4. FINAL QUESTION -->
+    <section class="scene" id="s-question">
+      <h2 class="rise" style="--i:0" id="question"></h2>
+      <div class="actions rise" style="--i:3">
+        <button class="btn solid" id="yesBtn">Yes</button>
+        <button class="btn ghost" id="timeBtn">I Need Time</button>
+      </div>
+    </section>
+
+    <!-- Jawaban: YES -->
+    <section class="scene" id="s-yes">
+      <div class="heart-wrap rise" style="--i:0"><span class="ring"></span><span class="ring r2"></span><svg class="heart" viewBox="0 0 32 29"><use href="#heart"/></svg></div>
+      <h2 class="rise" style="--i:1" id="yesTitle"></h2>
+      <p class="sub rise" style="--i:2" id="yesText"></p>
+      <div class="rise" style="--i:3"><button class="btn ghost" id="restartBtn">Baca dari awal</button></div>
+    </section>
+
+    <!-- Jawaban: I NEED TIME -->
+    <section class="scene" id="s-wait">
+      <h2 class="rise" style="--i:0" id="waitTitle"></h2>
+      <p class="sub rise" style="--i:1" id="waitText"></p>
+      <div class="rise" style="--i:2"><button class="btn ghost" id="backBtn">Kembali ke pertanyaan</button></div>
+    </section>
+  </main>
+
+  <!-- Transisi saat tombol pembuka diklik -->
+  <div id="bloom"></div>
+
+  <!-- Editor pesan (aktif jika CONFIG.enableEditor = true) -->
+  <div id="editor" hidden>
+    <div class="panel">
+      <h3>Edit pesan</h3>
+      <label>Nama penerima<input id="edName" type="text"></label>
+      <label>Namamu<input id="edFrom" type="text"></label>
+      <label>Isi pesan (pisahkan paragraf dengan baris kosong)<textarea id="edMsg" rows="9"></textarea></label>
+      <div class="actions">
+        <button class="btn solid" id="edSave">Simpan</button>
+        <button class="btn ghost" id="edCancel">Batal</button>
+        <button class="btn ghost" id="edReset">Kembalikan bawaan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
