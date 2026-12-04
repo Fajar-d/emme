@@ -13,7 +13,7 @@ const PHOTOS = [
 const CONFIG = {
   enableEditor: false,      // tombol ✎ untuk mengedit pesan di halaman. Ubah ke false sebelum dikirim ke dia.
   autoMusic: true,         // musik mulai saat tombol pembuka diklik
-  musicSrc: "lagu.mp3",            // isi mis. "lagu.mp3" untuk lagu sendiri. Kosong = musik ambient bawaan
+  musicSrc: "assets/music/lagu.mp3",            // isi mis. "lagu.mp3" untuk lagu sendiri. Kosong = musik ambient bawaan
   typingSpeed: 38,         // milidetik per huruf (makin kecil makin cepat)
 
   recipient: "Astra",   // nama penerima
